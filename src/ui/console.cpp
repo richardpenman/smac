@@ -1605,7 +1605,8 @@ void console_function_keys(uint8_t* self, int32_t vk, bool in_base) {
         }
         break;
     case 0x1B:  // Esc
-        if (InfcList[InfcUsed] != 5) confirm_quit();
+        if (MultiWinVisible) multiwin_hide();  // the open commlink panel closes first
+        else if (InfcList[InfcUsed] != 5) confirm_quit();
         else ReportIf_done(&ReportIfObj);
         break;
     case 0x70: Datalink_exec(&DatalinkWin, 0xE, 0); break;  // F1

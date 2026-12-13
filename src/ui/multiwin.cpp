@@ -15,9 +15,8 @@
 // menu (MultiWin_on_right_click: Contact, Faction Profile (report_intel), Renounce Pact / Demand
 // Withdrawal when there is a treaty, Summon Planetary Council (call_council)); the buttons call
 // MultiWin_on_button_clicked (0 chat, 1 Council).
-// Single player: a modal panel closed by F12, Esc or Enter (the original's stays on the screen
-// beside the map); a network game: modeless beside the map as the original's (F12 / the console's
-// button toggle it, Enter hides it; the main loop and the network go on).
+// Modeless beside the map as the original's: F12 / the console's button toggle it, Esc / Enter
+// hide it; the main loop (and in a network game the network) goes on.
 // In a network game (MultiWin_draw's network path): the top art, the time row (MultiWin_draw_time:
 // the turn's time left, the upkeep's count, the moving player's name, PAUSED, "No Time Control"; a
 // click: Console_time_controls), the bonus pills' row ("^" each; a click: Console_use_time_bonus),
@@ -475,7 +474,7 @@ void MultiWinState::log_state() {
 
 }  // namespace
 
-// MultiWin_show (0x479970) with the modal run of OpenSMAC (see above).
+// MultiWin_show (0x479970).
 void THISCALL MultiWin_show(uint8_t*) {
     MultiWinState* s = &g_mp;
     if (g_modeless) {  // (MainInterface_on_iface_button_clicked 0x3EC: shown, F12 hides it)
@@ -539,21 +538,13 @@ void THISCALL MultiWin_show(uint8_t*) {
             }
     }
     s->time_line = time_text(false, &s->time_color);
-    if (MultiplayerActive) {
-        // A network game: the panel stays beside the map, modeless, while the main loop runs
-        // (multiwin_modeless_mouse takes the mouse over it; F12 / Enter / MultiWin_hide close it).
-        s->open = true;
-        g_modeless = true;
-        MultiWinVisible = 1;
-        sw_show(s);
-        std::fprintf(stderr, "multiwin shown (modeless)\n");
-        return;
-    }
-    sw_run(s);
-    sw_clear_buttons(s);
-    s->full = false;
-    g_collapsed = false;
-    multiwin_net_tick();  // (a network game: the time rows shown again)
+    // The panel stays beside the map, modeless, while the main loop runs (multiwin_modeless_mouse
+    // takes the mouse over it; F12 / the COMM button / Esc / Enter / MultiWin_hide close it).
+    s->open = true;
+    g_modeless = true;
+    MultiWinVisible = 1;
+    sw_show(s);
+    std::fprintf(stderr, "multiwin shown (modeless)\n");
 }
 
 // turn_timer (0x50EF10): every 500 ms of a network game MultiWin_draw(1): the time counted down

@@ -300,8 +300,8 @@ HOTSEATADD2, PASSWORDREQUIRED and LOADSECURITY are in the script but unused by t
   windows and popups now run their callback while they wait (Win_set_modal / BasePop_exec_3:
   pop_wait / pop_expire -> wait_loop in a network game; src/ui/win.cpp ui_set_modal_callback), so
   a player in the DiploWin or a popup keeps receiving messages, and a message can close the window
-  (Win_release_modal). The commlink panel, modal here, runs wait_loop while it is open (the
-  original's panel is modeless beside the running main loop).
+  (Win_release_modal). The commlink panel is modeless beside the running main loop, as the
+  original's.
 * What the original never sends to the players (so their copies differ there too): the
   monuments, the abstract map (only world_build's Path_continents computes it), the
   world-generation generator; each machine's unit stacking order and focus bit are its own.
