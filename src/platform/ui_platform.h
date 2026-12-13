@@ -170,6 +170,15 @@ enum : int32_t {
     VKEY_DIVIDE = 0x6F,
     VKEY_F1 = 0x70,
     VKEY_F12 = 0x7B,
+    VKEY_OEM_1 = 0xBA,  // ;
     VKEY_OEM_PLUS = 0xBB,
+    VKEY_OEM_COMMA = 0xBC,
     VKEY_OEM_MINUS = 0xBD,
+    VKEY_OEM_PERIOD = 0xBE,
+    VKEY_OEM_2 = 0xBF,  // /
+    VKEY_OEM_3 = 0xC0,  // `
+    VKEY_OEM_4 = 0xDB,  // [
+    VKEY_OEM_5 = 0xDC,  // backslash
+    VKEY_OEM_6 = 0xDD,  // ]
+    VKEY_OEM_7 = 0xDE,  // '
 };

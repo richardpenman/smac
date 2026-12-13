@@ -116,6 +116,17 @@ int32_t to_vk(SDL_Keycode k) {
     case SDLK_PLUS:
     case SDLK_EQUALS: return VKEY_OEM_PLUS;
     case SDLK_MINUS: return VKEY_OEM_MINUS;
+    // The other punctuation keys (US layout): the unit orders . / [ ] and the rest. Without them the
+    // keys were dropped (no virtual-key code, so no key-down and no character).
+    case SDLK_SEMICOLON: return VKEY_OEM_1;
+    case SDLK_COMMA: return VKEY_OEM_COMMA;
+    case SDLK_PERIOD: return VKEY_OEM_PERIOD;
+    case SDLK_SLASH: return VKEY_OEM_2;
+    case SDLK_BACKQUOTE: return VKEY_OEM_3;
+    case SDLK_LEFTBRACKET: return VKEY_OEM_4;
+    case SDLK_BACKSLASH: return VKEY_OEM_5;
+    case SDLK_RIGHTBRACKET: return VKEY_OEM_6;
+    case SDLK_QUOTE: return VKEY_OEM_7;
     case SDLK_LSHIFT:
     case SDLK_RSHIFT: return VKEY_SHIFT;
     case SDLK_LCTRL:
